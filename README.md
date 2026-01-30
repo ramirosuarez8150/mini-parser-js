@@ -1,92 +1,78 @@
-Mini Parser de Mensajes – Proyecto en JavaScript
+# Mini Parser de Mensajes – JavaScript
 
-Un mini-parser escrito en JavaScript que interpreta mensajes de texto con el formato:
+Pequeño parser en JavaScript para interpretar mensajes de texto estructurados con el formato:
 
-tipo cantidad producto
+<tipo> <cantidad> <producto>
 
-
-Ejemplos:
-
-Entrada 5 Coca Cola
-
+Ejemplos válidos:
+entrada 5 coca cola  
 salida 12 leche descremada entera
 
-El parser detecta:
+---
 
-tipo → entrada o salida
+## Funcionalidad
 
-cantidad → número entero
+El parser interpreta mensajes de texto y devuelve un objeto estructurado con:
 
-producto → todo lo que venga después de la cantidad
+- tipo: entrada o salida
+- cantidad: número entero
+- producto: texto libre (soporta múltiples palabras)
 
-mensajes inválidos → devuelve errores claros
+En caso de mensajes inválidos, devuelve errores claros y controlados.
 
-🚀 Características principales
+---
 
-✔ Normaliza el mensaje (lowercase)
-✔ Divide el texto en partes
-✔ Aplica validaciones profesionales
-✔ Detecta tipo, cantidad y producto
-✔ Permite productos multi-palabra
-✔ Devuelve un objeto JavaScript estructurado
-✔ No se rompe con mensajes incorrectos
-✔ Fácil de integrar a bots, APIs o sistemas de stock
+## Características
 
-📌 Ejemplo de uso
+- Normalización del mensaje (minúsculas)
+- Validación de tipo y cantidad
+- Soporte para productos con múltiples palabras
+- Manejo de errores sin romper el flujo
+- Salida consistente en formato objeto JavaScript
+- Fácil integración en bots, APIs o sistemas de stock
+
+---
+
+## Ejemplo de uso
+
+```js
 const resultado = parsearMensaje("Entrada 5 Coca Cola");
 
 console.log(resultado);
 
 /*
 {
-    tipo: 'entrada',
-    cantidad: 5,
-    producto: 'coca cola'
+  tipo: 'entrada',
+  cantidad: 5,
+  producto: 'coca cola'
 }
 */
-
-🧠 Cómo funciona internamente
-
-Convierte el mensaje a minúsculas → toLowerCase()
-
-Separa las palabras → split(" ")
-
-Valida:
-
-cantidad numérica
-
-tipo válido
-
-mensaje completo
-
-Reconstruye el producto → slice(2).join(" ")
-
-Devuelve un objeto con la estructura final.
-
-⚠️ Manejo de errores
+Manejo de errores
 parsearMensaje("entrada cinco coca");
-→ Error: la cantidad no es un número válido.
+// Error: la cantidad no es un número válido
 
 parsearMensaje("ingreso 5 agua");
-→ Error: el tipo debe ser 'entrada' o 'salida'.
+// Error: el tipo debe ser 'entrada' o 'salida'
 
 parsearMensaje("entrada 3");
-→ Error: mensaje incompleto.
+// Error: mensaje incompleto
+Implementación
+Normalización del texto (toLowerCase)
 
-🛠 Estructura del proyecto
+Tokenización del mensaje (split)
+
+Validación de tipo, cantidad y estructura
+
+Reconstrucción del producto (slice + join)
+
+Retorno de objeto JavaScript estructurado
+
+Estructura del proyecto
 mini-parser-js/
-│
-├── index.js       ← Lógica principal del parser
-└── README.md      ← Documentación del proyecto
-
-📚 Tecnologías utilizadas
-
+├── index.js      # Lógica principal del parser
+└── README.md     # Documentación
+Tecnologías utilizadas
 JavaScript (Node.js)
 
-VS Code
-
-Terminal de Node
-
-👤 Autor
-
-Proyecto creado por Ramiro, como parte de su portfolio de aprendizaje práctico en JavaScript.
+Nota
+Proyecto desarrollado como práctica de procesamiento de texto, validación de datos y lógica backend en JavaScript.
